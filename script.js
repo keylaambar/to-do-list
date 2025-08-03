@@ -5,9 +5,6 @@ function addTodo() {
   if (text === "") return;
 
   const li = document.createElement("li");
-  li.textContent = text;
-
-  // Tambahkan tombol hapus
 
   // Buat elemen teks tugas
   const taskText = document.createElement("span");
@@ -24,14 +21,11 @@ function addTodo() {
   const delBtn = document.createElement("button");
   delBtn.textContent = "Hapus";
   delBtn.onclick = function (e) {
-    e.stopPropagation();
+    e.stopPropagation(); // biar ga trigger toggle "done"
     li.remove();
   };
 
-  HEAD;
-  li.appendChild(delBtn);
-
-  // Tambahkan ke li
+  // Tambahkan elemen ke li
   li.appendChild(taskText);
   li.appendChild(dateSpan);
   li.appendChild(delBtn);
@@ -41,6 +35,7 @@ function addTodo() {
     li.classList.toggle("done");
   });
 
+  // Tambahkan ke daftar
   document.getElementById("todo-list").appendChild(li);
   input.value = "";
 }
